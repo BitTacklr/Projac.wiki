@@ -41,7 +41,7 @@ public class HelloWorldProjection : ConnectedProjection<TextWriter>
 }
 ```
 
-Here, we're declaring that, whenever we project a `PeopleWhoSaidHello` message and we pass it a `TextWriter` and the message instance, we'll write `Hello World from ...` for each person in that message. We're using `Projac.Connector`, which contains the `ConnectedProjection<TConnection>` abstract class and the boilerplate `When<TMessage>` method.
+Here, we're declaring that, whenever we project a `PeopleWhoSaidHello` message and we pass it a `TextWriter` and the message instance, we'll write `Hello World from ...` for each person in that message. We're using `Projac.Connector`, which contains the `ConnectedProjection<TConnection>` abstract class and the boilerplate `When<TMessage>` method. In essence, this is equivalent to registering a callback method. We call these type of methods `projection handlers`.
 
 # Step 3: Projection Execution
 
