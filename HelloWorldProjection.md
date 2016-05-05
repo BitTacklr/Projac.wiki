@@ -1,6 +1,6 @@
 # Introduction
 
-This page helps you writing your first `Hello World` projection, explaining the process step by step. 
+This page helps you write your first `Hello World` projection, explaining the process step by step. 
 
 # Step 1 - Messages
 
