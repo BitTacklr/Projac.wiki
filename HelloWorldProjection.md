@@ -1,0 +1,85 @@
+# Introduction
+
+This page helps you writing your first `Hello World` projection, explaining the process step by step. 
+
+# Step 1 - Messages
+
+Before you can write projections, you need to define the messages you are going to project. How you define them depends on a lot of things: preference, serialization framework in use, to mutate or to be immutable, etc ... Regardless, for simplicity, we'll define our first message as follows.
+
+```csharp
+public class PeopleWhoSaidHello
+{
+  public readonly string[] People;
+
+  public PeopleWhoSaidHello(string[] people)
+  {
+    if (people == null) 
+      throw new ArgumentNullException("people");
+
+    People = people;
+  }
+}
+```
+
+This message captures a list of people, their names, that said hello. Pretty useless in and by itself, but useful enough for a `Hello World`.
+
+# Step 2: Projection Declaration
+
+How we define our projection depends on the data store we target. For simplicity sake, we're going to use the `Console` as our data store and print a `Hello World` line for each person who said hello.
+
+```csharp
+public class HelloWorldProjection : ConnectedProjection<TextWriter>
+{
+  public HelloWorldProjection()
+  {
+    When<PeopleWhoSaidHello>((console, message) => 
+    {
+       foreach(var person in message.People)
+         console.WriteLine("Hello World from {0}", person);
+    }
+  }
+}
+```
+
+Here, we're declaring that, whenever we project a `PeopleWhoSaidHello` message and we pass it a `TextWriter` and the message instance, we'll write `Hello World from ...` for each person in that message. We're using `Projac.Connector`, which contains the `ConnectedProjection<TConnection>` abstract class and the boilerplate `When<TMessage>` method.
+
+# Step 3: Projection Execution
+
+Now that we've declared the projection, we can turn our attention on how to execute it. Assuming we're defining this code in a `Console Application`, we can write the following code in our Program.cs.
+
+```csharp
+using System;
+using System.Threading.Tasks;
+using Projac.Connector;
+
+namespace HelloWorldFromProjac
+{
+  public class Program
+  {
+    public static void Main()
+    {
+      MainAsync().Wait();
+    }
+
+    public static async Task MainAsync()
+    {
+      var projection = new HelloWorldProjection();
+      var projector = new ConnectedProjector<TextWriter>(
+        Resolve.WhenEqualToHandlerMessageType(projection.Handlers));
+      
+      var message = new PeopleWhoSaidHello(new [] { "John", "Jane" } );
+      return projector.ProjectAsync(Console.Out, message);
+    }
+  }
+}
+```
+
+The result of running this program gives us the following output:
+
+```
+Hello World from John
+Hello World from Jane
+```
+
+TODO: Explain MainAsync step by step.
+Note that `Console.Out` in the .NET BCL is a `TextWriter`.
