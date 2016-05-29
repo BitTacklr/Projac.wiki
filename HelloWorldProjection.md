@@ -81,5 +81,4 @@ Hello World from John
 Hello World from Jane
 ```
 
-TODO: Explain MainAsync step by step.
-Note that `Console.Out` in the .NET BCL is a `TextWriter`.
+Because `Projac.Connector` is `async only`, the `Main` method invokes a `MainAsync` method and waits for it to return. Inside `MainAsync` we define a new instance of our projection and wire it up to a `projector`, which will take care of dispatching messages to the appropriate callback methods. The `projector` takes a `resolver` which plays a role similar to an IoC container, namely resolving `projection handlers`. In this case, once the `ProjectAsync` method is called the `projector` will ask the `resolver` for the matching `projection handler(s)` and invoke them using the passed in `Console` and `message`. Note that `Console.Out` in the .NET BCL is a `TextWriter`.
