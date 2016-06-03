@@ -82,3 +82,7 @@ Hello World from Jane
 ```
 
 Because `Projac.Connector` is `async only`, the `Main` method invokes a `MainAsync` method and waits for it to return. Inside `MainAsync` we define a new instance of our projection and wire it up to a `projector`, which will take care of dispatching messages to the appropriate `projection handlers` (callback methods). The `projector` doesn't actually take a dependency on the `projection`. Instead it uses a `resolver` which plays a role similar to an IoC container, namely resolving `projection handlers`. Since we only have one `projection`, the `resolver` only returns `projection handlers` registered with our `projection`. In this case, once the `ProjectAsync` method is called the `projector` will ask the `resolver` for the matching `projection handler(s)` and invoke them using the passed in `Console` and `message`. Here `matching` means that the type of the message must be an exact match with the projection handler's message type - this is achieved by using the `WhenEqualToHandlerMessageType` built-in resolver. Also note that `Console.Out` in the .NET BCL is a `TextWriter`.
+
+# Conclusion
+
+Authoring projections is a fairly easy exercise. Projac tries to keep the boilerplate out and makes you concentrate on the parts that matter, which is figuring out what events to subscribe to and how to transform them into something useful.
