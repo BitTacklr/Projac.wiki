@@ -1,6 +1,6 @@
 # Introduction
 
-Idempotency in this context means that an event projected multiple times doesn't cause an observable side effect beyond the initial projection of that event.
+Idempotency in this context means that a message projected multiple times doesn't cause an observable side effect beyond the initial projection of that message.
 
 ## Natural idempotence
 
