@@ -1,8 +1,6 @@
-# Projac
+# Introduction
 
 Projac brings a declarative style of authoring projections to projections that target any store for which you can bring your own connection.
-
-It's available on NuGet: [Projac](https://www.nuget.org/packages/Projac/)
 
 # Authoring projections
 
